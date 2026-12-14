@@ -35,6 +35,20 @@ def test_loads_builtin_profiles():
     assert finance_impact.optional is True
 
 
+def test_tech_blog_prompt_expands_roundups_without_expanding_single_articles():
+    prompt = ProfileRegistry.load(
+        Path(__file__).resolve().parents[1] / "profiles", "tech-news"
+    ).get("tech-blog").enrichment_prompt
+    roundup_rules = prompt.split("# Roundup articles", 1)[1].split(
+        "When the source is a single cohesive article", 1
+    )[0]
+    single_article_rules = prompt.split("# Roundup articles", 1)[0]
+
+    assert "2-4 sentences" in roundup_rules
+    assert "one-sentence summary" in roundup_rules
+    assert "roughly 5-8 complete sentences" in single_article_rules
+
+
 @pytest.mark.parametrize(
     ("route", "message"),
     [

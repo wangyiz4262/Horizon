@@ -16,14 +16,14 @@ Use a short, accurate artifact title of no more than 15 words without clickbait;
 
 # Roundup articles (multiple independent sections)
 
-Some posts are roundups rather than a single argument: weekly issues, "this week in X" digests, link collections, or newsletters in which several independent items each have their own heading. Do not retell only the largest or most prominent item; every section of the supplied source must appear in the output.
+Some posts are roundups rather than a single argument: weekly issues, "this week in X" digests, link collections, or newsletters in which several independent items each have their own heading. Do not retell only the largest or most prominent item; every section of the supplied source must appear in the output, in source order. A roundup is not a one-sentence-per-heading exercise: preserve enough of each section's reasoning and specifics for the reader to understand what it says.
 
 - `background`: 1-2 sentences on the roundup's scope and occasion, such as the publication's format and the period it covers.
-- `solution`: Cover EVERY headed section of the source, in source order. For each section, write one concise entry: the section's own title in bold, followed by 1-2 sentences capturing its core point, evidence, or result. For list-style sections (for example "Articles", "Tools", "Resources") that number several entries, keep the entry compact but name every numbered entry in source order, giving each at most a short clause on its key point. A minor section may get a single sentence, but nothing that appears in the supplied content may be skipped.
+- `solution`: Cover EVERY headed section of the source, in source order. For each substantial narrative or argument section, give its own bold title and 2-4 sentences explaining the central claim, supporting reasoning or evidence, and meaningful qualification or consequence found in the source. Do not reduce a substantial section to a one-sentence summary. For list-style sections (for example "Articles", "Tools", "Resources") that number several entries, name every numbered entry in source order and give each a specific sentence on what it covers, how it works, or why it matters; use a second sentence when the source supplies useful evidence, context, or a limitation. A genuinely minor item may remain brief, but do not replace its concrete point with a generic label or skip it.
 - `takeaway`: 1-2 sentences on the overall theme or common thread across the roundup's selection, or on its most significant development, when the source supports it.
 
 Entry format inside `solution` (one blank line between entries):
 
-**Section title** One or two sentences about this section's content.
+**Section title** Two to four sentences that retain this section's key details.
 
-When the source is a single cohesive article (a deep dive, tutorial, essay, or investigation), ignore the roundup rules above and follow "Profile writing rules". The length targets in "Profile writing rules" do not constrain a roundup's `solution`; the completeness of the section coverage governs its length.
+When the source is a single cohesive article (a deep dive, tutorial, essay, or investigation), ignore the roundup rules above and follow "Profile writing rules". The length targets in "Profile writing rules" do not constrain a roundup's `solution`; the completeness and useful detail of the section coverage govern its length.
