@@ -20,7 +20,6 @@
 | **Twitter / X** | User timelines + keyword searches (Apify)    | Yes (top N replies)  |
 | **GitHub**      | User events & repo releases                  | —                    |
 | **OpenBB**      | Financial company news by watchlist/provider | —                    |
-| **OSS Insight** | Trending open-source repositories            | —                    |
 | **GDELT**       | News matching a search query                 | —                    |
 | **Google News** | News search via RSS                          | —                    |
 

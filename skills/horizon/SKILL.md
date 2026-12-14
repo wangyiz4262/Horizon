@@ -2,7 +2,7 @@
 name: horizon
 description: Install, configure, run, customize, schedule, and extend Horizon, the profile-driven news radar. Use for first-time Horizon installation, source selection and onboarding, generating or reading daily digests, tuning processing profiles and digest limits, setting up delivery and scheduled runs, diagnosing pipeline results, or contributing scrapers, extractors, profiles, and pipeline changes to this repository. Also use when a user wants to turn reading interests into a personal news radar using Horizon.
 license: MIT
-compatibility: Requires shell access. Execution needs a Horizon checkout and Python 3.11+ with its dependencies; the agent can set these up when installation is requested and network access is available. Fetching and AI processing use Horizon's configured services. Horizon MCP is optional.
+compatibility: Requires shell access. Execution needs a Horizon checkout and Python 3.11.5+ with its dependencies; the agent can set these up when installation is requested and network access is available. Fetching and AI processing use Horizon's configured services. Horizon MCP is optional.
 ---
 
 # Horizon
@@ -37,7 +37,7 @@ installation.
    chosen destination or a new `Horizon` directory in their working area; ask
    where to install if no destination is clear. Keep it separate from the installed
    skill directory and preserve any existing files at the destination.
-2. Check for Git and either uv or Python 3.11+ with pip. Set up missing prerequisites
+2. Check for Git and either uv or Python 3.11.5+ with pip. Set up missing prerequisites
    using their official platform-specific instructions where the environment
    permits it. If network or shell access is unavailable, report that concrete
    blocker and the next step the user needs to take.
@@ -94,11 +94,14 @@ instructions and use its example config as a schema reference.
    environment variable, not the key value; existing custom variable names can be
    reused. A key alone does not identify the model or endpoint. Ask only for
    missing settings or a choice between multiple available services.
-3. An agent's OAuth or subscription login is not a drop-in provider API key. If
-   no usable provider configuration is available, ask the user to supply the
-   missing credentials through the environment or `.env`.
+3. For users choosing their ChatGPT plan, follow `docs/chatgpt.md` and configure
+   `openai-chatgpt`. Use `horizon-chatgpt login`, have the user complete the official
+   browser authorization, then list models and verify with `horizon-chatgpt check`.
+   Keep OAuth tokens in Horizon's auth directory. An agent's existing OAuth login
+   is not a drop-in API key. For other providers, request missing credentials
+   through the environment or `.env`.
 4. For new or changed model settings, run `validate_config` in the intended runtime
-   and inspect `missing_env`. Then make one minimal completion through
+   and inspect `missing_env`, warnings, and `ai.auth` when present. Then make one minimal completion through
    `create_ai_client` in `src/ai/client.py`, loading the active configuration and
    environment with the checkout's existing loaders. Request a small JSON object
    and verify that the response parses. A successful call already made with the
