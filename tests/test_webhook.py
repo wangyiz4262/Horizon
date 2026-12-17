@@ -1348,6 +1348,78 @@ class TestSendDailySummary:
         assert "ни один не достиг порога значимости" in empty
         del os.environ[_TEST_URL_ENV]
 
+    def test_summary_delivery_exposes_overview_list_without_item_details_note(self):
+        """delivery=summary provides an overview variable with only the item list."""
+        os.environ[_TEST_URL_ENV] = _TEST_URL
+        notifier = WebhookNotifier(
+            WebhookConfig(
+                enabled=True,
+                url_env=_TEST_URL_ENV,
+                delivery="summary",
+                platform="discord",
+                request_body={
+                    "content": "#{message_title}",
+                    "embeds": [
+                        {
+                            "title": "Horizon Daily - #{date}",
+                            "url": "https://news.wangyizhe.net/",
+                            "description": "#{overview?limit=3900&split=\n}",
+                        }
+                    ],
+                },
+            )
+        )
+        summarizer = DailySummarizer()
+        items = [
+            _make_item(title="Item Alpha", url="https://example.com/alpha"),
+            _make_item(title="Item Beta", url="https://example.com/beta"),
+        ]
+
+        messages = notifier.build_daily_summary_messages(
+            summary="# Full Summary\n\n---\n\n## Full Article Body\n\nDetailed body text",
+            important_items=items,
+            all_items_count=12,
+            date="2026-12-17",
+            lang="zh",
+            summarizer=summarizer,
+        )
+
+        assert len(messages) == 1
+        assert messages[0]["message_kind"] == "summary"
+        overview = messages[0]["overview"]
+        assert "[Item Alpha](https://example.com/alpha)" in overview
+        assert "[Item Beta](https://example.com/beta)" in overview
+        assert "下面会按内容逐条发送详情" not in overview
+        assert "Detailed body text" not in overview
+
+        _, body, _ = notifier._render_request_components(messages[0])
+        payload = json.loads(body)
+        desc = payload["embeds"][0]["description"]
+        assert "[Item Alpha](https://example.com/alpha)" in desc
+        assert "Detailed body text" not in desc
+        assert payload["embeds"][0]["url"] == "https://news.wangyizhe.net/"
+        del os.environ[_TEST_URL_ENV]
+
+    def test_summary_delivery_overview_falls_back_to_summary_without_summarizer(self):
+        """When summarizer is None, overview falls back to summary."""
+        os.environ[_TEST_URL_ENV] = _TEST_URL
+        notifier = WebhookNotifier(
+            WebhookConfig(enabled=True, url_env=_TEST_URL_ENV, delivery="summary")
+        )
+
+        messages = notifier.build_daily_summary_messages(
+            summary="Fallback summary text",
+            important_items=[],
+            all_items_count=0,
+            date="2026-12-17",
+            lang="en",
+            summarizer=None,
+        )
+
+        assert len(messages) == 1
+        assert messages[0]["overview"] == "Fallback summary text"
+        del os.environ[_TEST_URL_ENV]
+
 # ── send_failure_notification ──
 
 

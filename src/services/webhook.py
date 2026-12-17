@@ -153,12 +153,16 @@ def _prepare_variables_for_body(
     raw_body: Union[str, dict, list, None], variables: dict
 ) -> dict:
     """Apply webhook-safe variable formatting before body rendering."""
-    if raw_body is None or "summary" not in variables:
+    if raw_body is None:
         return variables
 
     prepared = dict(variables)
-    prepared["summary"] = _format_markdown_for_webhook(str(variables["summary"]))
-    return prepared
+    changed = False
+    for key in ("summary", "overview"):
+        if key in prepared:
+            prepared[key] = _format_markdown_for_webhook(str(prepared[key]))
+            changed = True
+    return prepared if changed else variables
 
 
 def _isjson(s: str) -> bool:
@@ -553,12 +557,25 @@ class WebhookNotifier:
 
             return [overview_message] + item_messages
 
+        overview = ""
+        if summarizer is not None:
+            overview = summarizer.generate_webhook_overview(
+                important_items,
+                date,
+                all_items_count,
+                language=lang,
+            )
+            details_note = get_labels(lang).get("overview_details", "")
+            if details_note:
+                overview = overview.replace(f"\n\n{details_note}\n\n", "\n\n", 1)
+
         return [
             {
                 **base_vars,
                 "message_title": get_labels(lang)["title_daily"].format(date=date),
                 "message_kind": "summary",
                 "summary": summary,
+                "overview": overview or summary,
             }
         ]
 

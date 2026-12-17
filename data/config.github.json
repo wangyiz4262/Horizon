@@ -244,7 +244,7 @@
         {
           "title": "Horizon Daily - #{date}",
           "url": "https://news.wangyizhe.net/",
-          "description": "#{summary?limit=3500&split=---}",
+          "description": "#{overview?limit=3900&split=\n}",
           "fields": [
             {
               "name": "Result",
