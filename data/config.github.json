@@ -234,7 +234,7 @@
   "webhook": {
     "enabled": true,
     "url_env": "HORIZON_WEBHOOK_URL",
-    "delivery": "summary_and_items",
+    "delivery": "summary",
     "overview_position": "first",
     "platform": "discord",
     "layout": "markdown",
@@ -243,7 +243,8 @@
       "embeds": [
         {
           "title": "Horizon Daily - #{date}",
-          "description": "#{summary}",
+          "url": "https://news.wangyizhe.net/",
+          "description": "#{summary?limit=3500&split=---}",
           "fields": [
             {
               "name": "Result",
@@ -253,6 +254,11 @@
             {
               "name": "Items",
               "value": "#{important_items}/#{all_items}",
+              "inline": true
+            },
+            {
+              "name": "Website",
+              "value": "[news.wangyizhe.net](https://news.wangyizhe.net/)",
               "inline": true
             }
           ],
